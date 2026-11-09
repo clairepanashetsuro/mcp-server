@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "secureintel-mcp"
+version = "0.1.0"
+description = "OAuth-protected MCP server for security vulnerability intelligence"
+requires-python = ">=3.10"
+
+# Runtime dependencies.
+# pydantic backs secureintel.models, the MCP tool schemas and the OAuth settings
+# model. The floor is 2.12 because that is what the MCP 2.x SDK itself requires.
+# mcp provides the MCP server, Streamable HTTP transport and the token-verifier
+# protocol. It is pinned to the 2.x line: 2.0 renamed FastMCP to MCPServer and
+# changed the transport API, so a 1.x resolution would fail to import.
+# PyJWT verifies access token signatures against the issuer's published JWKS.
+# The "crypto" extra is required for RSA/EC signature verification; without it
+# asymmetric algorithms are unavailable and the verifier would be unusable.
+dependencies = [
+    "pydantic>=2.12",
+    "mcp>=2.3,<3",
+    "pyjwt[crypto]>=2.9",
+]
+
+# Development-only dependencies. Kept out of the runtime dependency list so that
+# production installs (Docker, hosted deployments) never carry pytest. anyio is
+# the async backend the in-process MCP tests run on.
+[project.optional-dependencies]
+dev = ["pytest>=8.3", "anyio>=4.9"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q --strict-markers"
+markers = [
+    "live_schema: validates models against official source data downloaded into data/raw/; skipped when those files are absent",
+]

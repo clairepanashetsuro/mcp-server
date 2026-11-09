@@ -1,0 +1,57 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+.env
+.env.*
+!.env.example
+
+# Raw upstream downloads are not tracked. Everything under data/raw/ is
+# reproducible by re-running the ingestion pipeline, and a KEV catalog snapshot
+# alone runs to roughly a megabyte.
+#
+# Only the contents are ignored, not the directory itself, so that data/raw/
+# still exists in a fresh clone. The narrower `data/raw/*` form is what makes the
+# negation below work: had this stayed as `data/raw/`, git would have ignored
+# .gitkeep too and the directory would vanish for anyone cloning the project.
+#
+# The normalized dataset our own pipeline produces lives directly in data/ and
+# stays tracked; only the unprocessed downloads are excluded.
+data/raw/*
+!data/raw/.gitkeep
+
+# Guard against an unrelated project (a separate git repository with its own
+# remote) being nested inside this directory again. It used to be, and a stray
+# clone here could otherwise be committed as a foreign repository.
+cytech-backend/
+
+# Local working screenshots. Disposable and untracked; the documentation refers
+# to none of them.
+screenshots/
+
+# The Rust statistics helper is a placeholder: it is not implemented, not
+# reviewed, and not buildable here (no cargo toolchain). It stays on disk but is
+# held out of the commit until it is actually written and verified.
+rust/statistics/
+
+.idea/
+.vscode/
+
+dist/
+build/
+*.egg-info/
+
+# Legacy virtualenv name from before the switch to src-layout + .venv/.
+# Harmless to keep ignored in case any old scripts still reference it.
+env/
+
+# Tooling caches generated on every run.
+.mypy_cache/
+.ruff_cache/
+.pytype/
+
+# Local env var overrides for MCP Inspector experiments.
+.env.local
