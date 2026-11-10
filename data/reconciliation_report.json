@@ -1,0 +1,15 @@
+{
+  "kev_catalog_version": "2026.10.08",
+  "kev_catalog_released_at": "2026-10-08T20:09:18.983300Z",
+  "kev_entry_count": 1739,
+  "nvd_record_count": 1739,
+  "nvd_unique_id_count": 1739,
+  "matched_count": 1739,
+  "only_in_kev_count": 0,
+  "only_in_kev_sample": [],
+  "only_in_nvd_count": 0,
+  "only_in_nvd_sample": [],
+  "nvd_duplicate_ids": [],
+  "discrepancy_counts": {},
+  "discrepancies": []
+}
