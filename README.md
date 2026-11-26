@@ -378,3 +378,4 @@ or the server.
 Verified against live CISA and NVD sources on 2026-10-13: KEV catalog 2026.10.08
 (1,739 entries) reconciled against NVD's `hasKev` filter (1,739 records, 1,739
 unique IDs, 1,739 matched, 0 discrepancies).
+# mcp-server
